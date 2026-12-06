@@ -1,5 +1,5 @@
 [project]
-name = "compsoft"
+name = "EnablA"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.scripts]
-compsoft = "compsoft.__main__:main"
+enabla = "enabla.__main__:main"
 
 [dependency-groups]
 dev = [
@@ -38,10 +38,10 @@ update_changelog_on_bump = true
 major_version_zero = true
 
 [tool.pdm.build]
-includes = ["compsoft"]
+includes = ["enabla"]
 
 [tool.setuptools.package-data]
-compsoft = ["assets/**/*"]
+enabla = ["assets/**/*"]
 
 [tool.uv]
 link-mode = "copy"
@@ -51,4 +51,4 @@ default-groups = []
 members = ["."]
 
 [tool.uv.sources]
-compsoft = { workspace = true }
+enabla = { workspace = true }

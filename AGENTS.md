@@ -1,12 +1,12 @@
-# AGENTS.md - CompSoft
+# AGENTS.md - EnablA
 
 ## Commands
 
 ### Run the engine
 ```bash
-uv run compsoft
+uv run enabla
 # or
-uv run python -m compsoft
+uv run python -m enabla
 ```
 
 ### Benchmark
@@ -45,7 +45,7 @@ uv build
 ```
 /home/alex/Documents/CompSoft/
 
-compsoft/
+enabla/
 ├── __main__.py      # Entry point
 ├── core/            # Engine, window, debug, profiler
 ├── graphics/        # Rendering pipeline (shaders, frame buffers, materials)
@@ -59,10 +59,10 @@ compsoft/
 
 | File | Purpose |
 |------|---------|
-| `compsoft/__main__.py` | Main entry point, sets up OpenGL env vars for PRIME offload |
-| `compsoft/core/engine.py` | Engine loop, window management, render pipeline orchestration |
-| `compsoft/scene/scene.py` | Scene graph, actor/component hierarchy, raycasting, lights |
-| `compsoft/graphics/infrastructure/render_pass.py` | Render pass enumeration (DEFERRED, FORWARD, SHADOW) |
+| `enabla/__main__.py` | Main entry point, sets up OpenGL env vars for PRIME offload |
+| `enabla/core/engine.py` | Engine loop, window management, render pipeline orchestration |
+| `enabla/scene/scene.py` | Scene graph, actor/component hierarchy, raycasting, lights |
+| `enabla/graphics/infrastructure/render_pass.py` | Render pass enumeration (DEFERRED, FORWARD, SHADOW) |
 | `ROADMAP.md` | Ordered rendering-perf backlog: Part 1 current renderer, Part 2 many-lights plan |
 | `tools/bench.py` | Fixed-frame benchmark + frozen-frame PNG capture for pixel diffs |
 
@@ -79,7 +79,7 @@ os.environ["__GLX_VENDOR_LIBRARY_NAME"] = "nvidia"
 os.environ["DRI_PRIME"] = "1"
 ```
 
-**Location:** `compsoft/__main__.py` lines 24-29
+**Location:** `enabla/__main__.py` lines 24-29
 
 ## Rendering Pipeline
 
@@ -119,7 +119,7 @@ child_actor = actor.add_child(Actor())
 
 ## Debug Flags
 
-Located in `compsoft/core/debug.py` as `DebugFlags.*`:
+Located in `enabla/core/debug.py` as `DebugFlags.*`:
 
 | Flag | Purpose |
 |------|---------|
@@ -137,7 +137,7 @@ scene.debug.add_flag(DebugFlags.DEBUG_RENDER_SHADOW_MAP)
 
 ## Shader Paths
 
-All shaders in `compsoft/resources/shaders/`:
+All shaders in `enabla/resources/shaders/`:
 
 | Shader | Path |
 |--------|------|
@@ -158,7 +158,7 @@ All shaders in `compsoft/resources/shaders/`:
 
 ## Input Bindings
 
-Located in `compsoft/input/`:
+Located in `enabla/input/`:
 
 | Binding | Action |
 |---------|--------|
@@ -185,7 +185,7 @@ engine._add_prerender_listener(tick)
 
 ### Resources
 ```python
-from compsoft.resources.manager import resources
+from enabla.resources.manager import resources
 
 # Get texture path
 path = resources.get_texture_path("texture.png")
@@ -199,7 +199,7 @@ path = resources.get_shader_path("shader.glsl")
 
 ## Testing
 
-No test files currently present. Add tests in `compsoft/tests/` or use pytest convention.
+No test files currently present. Add tests in `enabla/tests/` or use pytest convention.
 
 ## Build
 

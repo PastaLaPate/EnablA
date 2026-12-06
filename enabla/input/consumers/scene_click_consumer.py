@@ -1,0 +1,37 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from enabla.input.binding import Binding
+from enabla.input.consumer import InputConsumer
+from enabla.input.inputs import Inputs, TriggerMode
+from enabla.input.state import PointerState
+from enabla.input.window_bridge import WindowInputBridge
+
+if TYPE_CHECKING:
+    from enabla.scene.scene import Scene
+
+BINDING_SCENE_LMB_CLICK = Binding(
+    "scene_click_consumer.lmb_click",
+    Inputs.LMB,
+    trigger_mode=TriggerMode.RELEASED,
+)
+
+
+class SceneClickConsumer(InputConsumer):
+    def __init__(self, scene: Scene):
+        super().__init__()
+        self.scene = scene
+
+    def on_action(
+        self,
+        action_id: str,
+        dt: float,
+        value: float,
+        pointer: PointerState,
+        window: WindowInputBridge,
+    ) -> bool:
+        if action_id == BINDING_SCENE_LMB_CLICK:
+            return self.scene.on_click(*window.get_size(), pointer.current_pos)
+
+        return False

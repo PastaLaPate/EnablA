@@ -651,7 +651,7 @@ before the GPU has done anything.
 
 ## L8. Validation
 
-1. Add a stress scene (`compsoft/scenes/stress_lights.py`, or a `BENCH_LIGHTS` knob in
+1. Add a stress scene (`enabla/scenes/stress_lights.py`, or a `BENCH_LIGHTS` knob in
    `tools/bench.py`) that spawns N lights in a grid over the demo scene — mixing
    directional, spot and point — plus a shadowed-count knob.
 2. Sweep and record: ms/frame vs N = 8, 32, 128, 512; ms/frame vs shadowed count =

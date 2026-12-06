@@ -1,6 +1,6 @@
 """Fixed-frame benchmark for the demo scene.
 
-Runs `compsoft.__main__.main()` for a fixed number of frames at a configurable
+Runs `enabla.__main__.main()` for a fixed number of frames at a configurable
 window size / shadow resolution and prints the profiler table to stdout, so
 changes can be compared without eyeballing the live table. Optionally freezes the
 scene animation and writes a PNG of the final frame, which makes it possible to
@@ -37,11 +37,11 @@ FREEZE = os.environ.get("BENCH_FREEZE") == "1"
 NO_DEBUG = os.environ.get("BENCH_NO_DEBUG") == "1"
 SHOT = os.environ.get("BENCH_SHOT")
 
-import compsoft.core.debug as debug_mod
-import compsoft.core.engine as engine_mod
-import compsoft.core.window as window_mod
-from compsoft.core.debug import Profiler
-from compsoft.graphics.infrastructure.frame_buffers.shadows_frame_buffer import (
+import enabla.core.debug as debug_mod
+import enabla.core.engine as engine_mod
+import enabla.core.window as window_mod
+from enabla.core.debug import Profiler
+from enabla.graphics.infrastructure.frame_buffers.shadows_frame_buffer import (
     ShadowFrameBuffer,
 )
 
@@ -132,7 +132,7 @@ def _patch() -> None:
 
 def main() -> None:
     _patch()
-    import compsoft.__main__ as app
+    import enabla.__main__ as app
 
     print(
         f"# bench {WIDTH}x{HEIGHT} frames={FRAMES} shadow_res={SHADOW_RES} "

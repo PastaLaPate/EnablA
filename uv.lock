@@ -12,7 +12,7 @@ wheels = [
 ]
 
 [[package]]
-name = "compsoft"
+name = "enabla"
 version = "0.1.0"
 source = { editable = "." }
 default-groups = []

@@ -1,0 +1,26 @@
+from pyglm.glm import mat4, mat4x4, vec3
+
+from enabla.graphics.materials.material import Material
+from enabla.graphics.shader import Shader
+from enabla.resources.manager import resources
+
+
+class DepthMaterial(Material):
+    def __init__(self) -> None:
+        self.shader = Shader(resources.get_shader_path("depth"))
+
+    def bind_properties(self):
+        pass
+
+    def use(
+        self,
+        mvp_matrix: mat4x4,
+        model_matrix: mat4 | None = None,
+        view_matrix: mat4 | None = None,
+        normal_matrix: mat4 | None = None,
+        cam_pos: vec3 | None = None,
+        selected: bool = False,
+    ):
+        self.shader.use()
+
+        self.shader.set_uniform_matrix("uMVP", mvp_matrix)
